@@ -60,7 +60,12 @@ site/
 data/
 !src/data/
 !src/data/**
+
+.idea/
+__pycache__/
+*.py[cod]
 PaHaW/
 database/
+database.zip
 src/step0_modelli/
 src/step0_modelli.zip
