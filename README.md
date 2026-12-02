@@ -2,7 +2,7 @@
 
 Codice della tesi **"Segmentazione di serie temporali per l'analisi dell'handwriting nei pazienti con morbo di Parkinson"** (Università degli Studi di Bari "Aldo Moro", A.A. 2025/2026).
 
-Il progetto classifica pazienti con malattia di Parkinson (PD) e persone sane a partire dai segnali registrati da una tavoletta grafica mentre scrivono e disegnano. Confronta diverse rappresentazioni dei dati e diverse architetture di deep learning, con una valutazione rigorosa a livello di paziente.
+Il progetto classifica pazienti con malattia di Parkinson (PD) e soggetti di controllo a partire dai segnali registrati da una tavoletta grafica mentre scrivono. Confronta diverse rappresentazioni dei dati e diverse architetture di deep learning, con una valutazione rigorosa a livello di paziente.
 
 ## Idea in breve
 
@@ -17,14 +17,14 @@ Ogni registrazione è una serie temporale multivariata (posizione, pressione, in
 | Modello | File |
 |---|---|
 | CNN 1D (su serie e segmenti) | `src/model/vanilla_cnn1D.py` |
-| Mamba (modello a stati, scritto in PyTorch puro) | `src/model/mamba_sequence_classifier.py` |
+| Mamba (modello a stati) | `src/model/mamba_sequence_classifier.py` |
 | CNN 1D + Mamba (la CNN codifica ogni segmento, Mamba legge la sequenza di segmenti) | `src/model/cnn_mamba_classifier.py` |
 
 La configurazione finale della tesi segmenta con l'HMM **solo il training set** e fa classificare alla CNN 1D la registrazione completa di ciascun paziente.
 
 ## Dataset
 
-Si usa il dataset pubblico **PaHaW** (*Parkinson's Disease Handwriting Database*, Drotár et al., 2016): pazienti con Parkinson e controlli sani che eseguono 8 compiti di scrittura e disegno (spirale, lettere, parole, frase). Per ogni campione la tavoletta registra 7 grandezze: coordinate `x` e `y`, tempo, stato del pulsante, azimut, altitudine e pressione.
+Si usa il dataset pubblico **PaHaW** (*Parkinson's Disease Handwriting Database*, Drotár et al., 2016): pazienti con Parkinson e controlli sani che eseguono 8 compiti di scrittura e disegno (spirale, lettere, parole, frase). Per ogni campione la tavoletta registra 7 grandezze: coordinate `x` e `y`, tempo, stato del pulsante, azimuth, altitudine e pressione.
 
 I dati **non sono inclusi** nel repository (la cartella `data/` è ignorata da Git). Vanno scaricati separatamente e posizionati così:
 
@@ -64,8 +64,8 @@ tests/             test automatici
 - **Cross-validation a 5 fold stratificata e per paziente**: le registrazioni dello stesso paziente non finiscono mai contemporaneamente in training e validazione.
 - **Normalizzazione calcolata solo sul training** di ogni fold, e salvata insieme ai risultati.
 - **Segmentazione HMM addestrata solo sul training** e variante di controllo con validazione segmentata o intera (`train seg - val seg` / `train seg - val no`).
-- Metriche: accuracy, F1, AUC, precision, recall, specificità; per ogni esperimento si salvano storia di addestramento, metriche del miglior epoch e riassunto dei fold.
-- Seed fisso (`11`) per la riproducibilità.
+- Metriche: accuracy, F1, AUC, precision, recall, specificità.
+- Seed fisso (`42`) per la riproducibilità.
 
 I risultati di tutte le prove stanno in `experiments/`, in una cartella per ogni combinazione di modello, compito e segnale.
 
@@ -103,7 +103,7 @@ pytest
 
 ## Stato del lavoro
 
-Il codice documenta una ricerca in corso di consolidamento. Alcune scelte (iperparametri, compito, segnali, configurazione dell'HMM) sono state riviste per essere selezionate solo sui fold di training tramite grid search. Alcuni notebook rappresentano studi ablativi, non la metodologia finale.
+Il lavoro di tesi è concluso. Il repository contiene il codice e i risultati di tutti gli esperimenti. Alcuni notebook sono studi ablativi, non la metodologia finale.
 
 ## Licenza
 
